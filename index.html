@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seidel Solver – Online Gauss-Seidel Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<header>
+  <div class="brand"><h1>Seidel<b>Solver</b></h1><small>Online Gauss–Seidel Calculator</small></div>
+  <button id="help" title="How to use" aria-label="How to use">?</button>
+</header>
+<main>
+  <section class="card">
+    <div class="row">
+      <div style="max-width:200px"><label>Number of variables</label><select id="n"></select></div>
+      <div style="flex:0"><button class="btn" id="ex">Load example</button></div>
+      <div style="flex:0"><button class="btn" id="clr">Clear</button></div>
+    </div>
+    <label>Matrix A and vector b &nbsp;(A·x = b)</label>
+    <div class="grid" id="mat"></div>
+    <div class="row">
+      <div><label>Initial guess (comma separated, blank = zeros)</label><input id="x0" placeholder="0, 0, 0"></div>
+      <div><label>Tolerance</label><input id="tol" value="0.0001"></div>
+      <div><label>Max iterations</label><input id="mit" value="50"></div>
+    </div>
+    <div class="chk"><input type="checkbox" id="reo" checked><span>Auto-reorder equations to improve the diagonal</span></div>
+    <button id="go">Solve</button>
+  </section>
+  <section class="card" id="oc" style="display:none"><h3 id="ot">Solution</h3><div class="sol" id="sol"></div><div class="msg" id="msg"></div></section>
+  <section class="card" id="cc" style="display:none"><h3>Convergence (error per iteration, log scale)</h3><canvas id="ch" width="900" height="260"></canvas></section>
+  <section class="card" id="tc" style="display:none"><h3>Iteration table</h3><div class="tw"><table id="tb"></table></div></section>
+</main>
+<footer>Press <b>Enter</b> to solve · click the <b>?</b> icon for the guide</footer>
+
+<div id="modal"><div id="box">
+  <button id="x">✕</button>
+  <h2>How to use</h2>
+  <h4>Steps</h4>
+  <ol>
+    <li>Choose how many variables (equations) you have.</li>
+    <li>Type the coefficients of each equation in a row of <b>A</b>; type the right-hand side in the red <b>b</b> column. Fractions like <code>1/2</code> work.</li>
+    <li>Optional: set an initial guess (e.g. <code>0,0,0</code>), tolerance and maximum iterations.</li>
+    <li>Press <b>Solve</b> to see the answer, the convergence graph and every iteration.</li>
+  </ol>
+  <h4>The method</h4>
+  <div style="color:#d6c9c9;line-height:1.6">Each new value uses the newest numbers available:<br><code>xᵢ = ( bᵢ − Σ aᵢⱼxⱼ ) / aᵢᵢ</code> &nbsp;(sum over j ≠ i). It repeats until the biggest change is below the tolerance.</div>
+  <h4>Tips</h4>
+  <ul>
+    <li>It converges for sure when each diagonal entry is at least as large as the sum of the other entries in its row (diagonal dominance).</li>
+    <li>A zero on the diagonal is not allowed. Keep <b>auto-reorder</b> ticked to fix this when possible.</li>
+    <li>Press <b>Load example</b> to try: answer is x = (2, 4, 3).</li>
+  </ul>
+</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
